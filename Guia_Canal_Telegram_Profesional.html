@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Completa — Crea tu Canal Telegram Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#D4A843;--gold-lt:#F5D27A;--gold-dk:#9A6F20;
+  --green:#22C55E;--green-dk:#166534;
+  --blue:#3B82F6;--teal:#14B8A6;
+  --red:#EF4444;--orange:#F97316;
+  --purple:#A855F7;--pink:#EC4899;
+  --navy:#060B18;--card:#0D1A2E;--card2:#111F38;
+  --border:#1A3050;--border2:#22405E;
+  --white:#EDF2FF;--gray:#5C7A99;--gray2:#8AA5BF;
+  --tg:#26A5E4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;line-height:1.6;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--navy);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* ── SIDEBAR NAV ── */
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--border);
+  padding:24px 0;
+  scrollbar-width:thin;
+}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);}
+.sb-brand{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.sb-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--gold);display:flex;align-items:center;gap:8px;}
+.sb-sub{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--gray2);text-transform:uppercase;margin-top:3px;}
+.sb-progress{margin:16px 20px;background:var(--border);border-radius:20px;height:6px;overflow:hidden;}
+.sb-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:20px;transition:width .4s ease;width:0%;}
+.sb-prog-label{font-size:10px;font-weight:700;color:var(--gray2);margin:6px 20px 16px;display:flex;justify-content:space-between;}
+.sb-section{margin-bottom:6px;}
+.sb-section-label{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gray);padding:8px 20px 4px;}
+.sb-link{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 20px;font-size:12.5px;font-weight:600;
+  color:var(--gray2);cursor:pointer;transition:all .2s;
+  border-left:2px solid transparent;
+}
+.sb-link:hover{color:var(--white);background:rgba(255,255,255,.03);}
+.sb-link.active{color:var(--gold);border-left-color:var(--gold);background:rgba(212,168,67,.06);}
+.sb-link.done{color:var(--green);}
+.sb-link.done .sb-num{background:var(--green);color:#060B18;}
+.sb-num{
+  width:22px;height:22px;border-radius:6px;
+  background:var(--border);color:var(--gray);
+  font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .2s;
+}
+
+/* ── MAIN CONTENT ── */
+.content{padding:0;overflow-y:auto;}
+.chapter{
+  min-height:100vh;padding:60px 50px;
+  border-bottom:1px solid var(--border);
+  display:none;
+}
+.chapter.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CHAPTER HEADER ── */
+.ch-tag{font-size:9px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px;}
+.ch-num{font-family:'Bebas Neue',sans-serif;font-size:90px;color:rgba(212,168,67,.06);line-height:1;margin-bottom:-20px;letter-spacing:2px;}
+.ch-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,60px);letter-spacing:2px;line-height:1;margin-bottom:16px;}
+.ch-title span{color:var(--gold);}
+.ch-desc{font-size:15px;color:var(--gray2);max-width:680px;line-height:1.75;margin-bottom:40px;padding-bottom:32px;border-bottom:1px solid var(--border);}
+.ch-time{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--teal);background:rgba(20,184,166,.08);border:1px solid rgba(20,184,166,.2);padding:5px 14px;border-radius:20px;margin-bottom:16px;}
+
+/* ── STEP CARDS ── */
+.step-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;margin-bottom:20px;overflow:hidden;
+  transition:border-color .2s;
+}
+.step-card:hover{border-color:var(--border2);}
+.step-card.completed{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.02);}
+.step-head{
+  padding:18px 22px;display:flex;align-items:center;gap:16px;
+  cursor:pointer;
+}
+.step-circle{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+  background:var(--card2);border:1px solid var(--border);
+  cursor:pointer;transition:all .2s;
+}
+.step-card.completed .step-circle{background:var(--green);border-color:var(--green);font-size:18px;}
+.step-info{flex:1;}
+.step-num-label{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:3px;}
+.step-title{font-size:15px;font-weight:800;color:var(--white);}
+.step-card.completed .step-title{color:var(--green);}
+.step-badge{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:8px;flex-shrink:0;}
+.sb-free{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.2);}
+.sb-must{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.2);}
+.sb-app{background:rgba(38,165,228,.12);color:var(--tg);border:1px solid rgba(38,165,228,.2);}
+.sb-easy{background:rgba(212,168,67,.12);color:var(--gold);border:1px solid rgba(212,168,67,.2);}
+
+.step-body{
+  padding:0 22px 22px;
+  border-top:1px solid var(--border);
+  display:block;
+}
+.step-body-inner{padding-top:18px;}
+
+/* ── MICRO STEPS ── */
+.micro-steps{display:flex;flex-direction:column;gap:12px;}
+.micro{display:flex;gap:14px;align-items:flex-start;}
+.micro-num{
+  width:28px;height:28px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px;
+}
+.mn-tg{background:rgba(38,165,228,.15);color:var(--tg);}
+.mn-gold{background:rgba(212,168,67,.15);color:var(--gold);}
+.mn-green{background:rgba(34,197,94,.15);color:var(--green);}
+.mn-red{background:rgba(239,68,68,.15);color:var(--red);}
+.mn-pur{background:rgba(168,85,247,.15);color:var(--purple);}
+.mn-blue{background:rgba(59,130,246,.15);color:var(--blue);}
+.mn-pink{background:rgba(236,72,153,.15);color:var(--pink);}
+.mn-gray{background:rgba(92,122,153,.15);color:var(--gray2);}
+.micro-content{flex:1;}
+.micro-title{font-size:14px;font-weight:800;margin-bottom:4px;}
+.micro-desc{font-size:13px;color:var(--gray2);line-height:1.6;}
+.micro-desc strong{color:var(--white);font-weight:700;}
+.micro-desc code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:rgba(255,255,255,.08);padding:2px 7px;border-radius:4px;color:var(--gold);}
+.micro-desc a{color:var(--tg);text-decoration:none;font-weight:700;}
+.micro-desc a:hover{text-decoration:underline;}
+
+/* ── PHONE MOCKUP ── */
+.phone-mock{
+  background:linear-gradient(135deg,#0D1A2E,#060B18);
+  border:2px solid var(--border2);border-radius:24px;
+  padding:16px;max-width:280px;margin:20px auto;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.phone-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--tg);border-radius:12px 12px 0 0;margin:-16px -16px 12px;}
+.phone-bar-back{color:white;font-size:18px;cursor:pointer;}
+.phone-bar-info{flex:1;}
+.phone-bar-name{font-size:13px;font-weight:800;color:white;}
+.phone-bar-sub{font-size:10px;color:rgba(255,255,255,.7);}
+.phone-bar-avatar{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.msg-out{
+  background:var(--tg);border-radius:12px 12px 0 12px;
+  padding:10px 14px;margin:6px 0 6px auto;max-width:85%;font-size:12px;
+  line-height:1.5;
+}
+.msg-in{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:12px 12px 12px 0;
+  padding:10px 14px;margin:6px auto 6px 0;max-width:85%;font-size:12px;line-height:1.5;
+}
+.msg-time{font-size:9px;color:rgba(255,255,255,.4);text-align:right;margin-top:4px;}
+
+/* ── COPY BOX ── */
+.copy-box{
+  background:rgba(0,0,0,.3);border:1px solid var(--border);
+  border-radius:10px;padding:14px 16px;margin:14px 0;
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  color:#9BB5D0;white-space:pre-wrap;line-height:1.7;
+  position:relative;
+}
+.copy-box-label{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;}
+.cbtn{display:inline-flex;align-items:center;gap:5px;background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.2);color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:5px;cursor:pointer;transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.cbtn:hover{background:rgba(212,168,67,.2);}
+.cbtn.ok{background:rgba(34,197,94,.12);border-color:var(--green);color:var(--green);}
+
+/* ── ALERT / TIP ── */
+.tip{display:flex;gap:14px;padding:16px 20px;border-radius:12px;margin:18px 0;}
+.tip.gold{background:rgba(212,168,67,.07);border:1px solid rgba(212,168,67,.18);}
+.tip.blue{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.18);}
+.tip.green{background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.18);}
+.tip.red{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.18);}
+.tip.tg{background:rgba(38,165,228,.07);border:1px solid rgba(38,165,228,.18);}
+.tip-icon{font-size:22px;flex-shrink:0;}
+.tip-t{font-size:14px;font-weight:800;margin-bottom:4px;}
+.tip.gold .tip-t{color:var(--gold-lt);}
+.tip.blue .tip-t{color:#93C5FD;}
+.tip.green .tip-t{color:var(--green);}
+.tip.red .tip-t{color:#FCA5A5;}
+.tip.tg .tip-t{color:var(--tg);}
+.tip-d{font-size:13px;color:var(--gray2);line-height:1.65;}
+.tip-d strong{color:var(--white);}
+.tip-d code{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:3px;color:var(--gold);}
+
+/* ── CHECKLIST ── */
+.checklist{display:flex;flex-direction:column;gap:8px;margin:16px 0;}
+.cl-item{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:10px;padding:12px 16px;cursor:pointer;
+  transition:all .2s;
+}
+.cl-item:hover{border-color:var(--border2);}
+.cl-item.checked{background:rgba(34,197,94,.04);border-color:rgba(34,197,94,.2);}
+.cl-box{
+  width:20px;height:20px;border-radius:5px;
+  border:1.5px solid var(--border2);flex-shrink:0;
+  margin-top:1px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;transition:all .2s;
+}
+.cl-item.checked .cl-box{background:var(--green);border-color:var(--green);color:#060B18;}
+.cl-text{font-size:13px;color:var(--gray2);line-height:1.4;}
+.cl-item.checked .cl-text{color:var(--green);text-decoration:line-through;opacity:.7;}
+
+/* ── NAV BUTTONS ── */
+.nav-btns{display:flex;gap:12px;margin-top:48px;padding-top:32px;border-top:1px solid var(--border);}
+.btn-prev{flex:1;padding:14px;border-radius:10px;background:transparent;border:1px solid var(--border2);color:var(--gray2);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-prev:hover{border-color:var(--white);color:var(--white);}
+.btn-next{flex:2;padding:14px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold-dk));color:#060B18;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;cursor:pointer;border:none;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-next:hover{box-shadow:0 8px 30px rgba(212,168,67,.35);transform:translateY(-1px);}
+
+/* ── SCREEN MOCKUP ── */
+.screen-mock{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:14px;padding:20px;margin:16px 0;
+  font-size:13px;
+}
+.screen-mock-title{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.screen-field{background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:12px;color:var(--white);}
+.screen-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray);margin-bottom:4px;margin-top:10px;}
+.tg-btn{background:var(--tg);color:white;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;margin-top:12px;width:100%;font-family:'Plus Jakarta Sans',sans-serif;}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+
+/* ── INFO CARD ── */
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.info-card-icon{font-size:28px;margin-bottom:10px;display:block;}
+.info-card-title{font-size:14px;font-weight:800;margin-bottom:6px;}
+.info-card-desc{font-size:12.5px;color:var(--gray2);line-height:1.6;}
+
+/* ── PROGRESS CHAPTER ── */
+.ch-progress-bar{display:flex;gap:4px;margin-bottom:32px;}
+.ch-pb-item{height:4px;flex:1;border-radius:2px;background:var(--border);transition:background .3s;}
+.ch-pb-item.done{background:var(--green);}
+.ch-pb-item.active{background:var(--gold);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;}
+  .sidebar{position:relative;height:auto;display:none;}
+  .chapter{padding:30px 20px;}
+  .g2,.g3{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo">🏆 ASS</div>
+    <div class="sb-sub">Guía Completa — Canal Telegram</div>
+    <div style="margin-top:12px;">
+      <div class="sb-progress"><div class="sb-progress-fill" id="prog-fill"></div></div>
+      <div class="sb-prog-label"><span>Progreso</span><span id="prog-pct">0%</span></div>
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">📱 Parte 1 — Instalación</div>
+    <div class="sb-link active" onclick="goTo(0)" id="sl-0"><div class="sb-num" id="sn-0">1</div>Qué es Telegram y por qué</div>
+    <div class="sb-link" onclick="goTo(1)" id="sl-1"><div class="sb-num" id="sn-1">2</div>Instalar Telegram</div>
+    <div class="sb-link" onclick="goTo(2)" id="sl-2"><div class="sb-num" id="sn-2">3</div>Crear tu cuenta personal</div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">📢 Parte 2 — Canal FREE</div>
+    <div class="sb-link" onclick="goTo(3)" id="sl-3"><div class="sb-num" id="sn-3">4</div>Crear el canal público</div>
+    <div class="sb-link" onclick="goTo(4)" id="sl-4"><div class="sb-num" id="sn-4">5</div>Configurar foto y nombre</div>
+    <div class="sb-link" onclick="goTo(5)" id="sl-5"><div class="sb-num" id="sn-5">6</div>Descripción y enlace</div>
+    <div class="sb-link" onclick="goTo(6)" id="sl-6"><div class="sb-num" id="sn-6">7</div>Reglas y post de bienvenida</div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">💎 Parte 3 — Canal PREMIUM</div>
+    <div class="sb-link" onclick="goTo(7)" id="sl-7"><div class="sb-num" id="sn-7">8</div>Crear el canal privado</div>
+    <div class="sb-link" onclick="goTo(8)" id="sl-8"><div class="sb-num" id="sn-8">9</div>Configurar el Premium</div>
+    <div class="sb-link" onclick="goTo(9)" id="sl-9"><div class="sb-num" id="sn-9">10</div>Sistema de cobro y pagos</div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">🤖 Parte 4 — Bots y Automatización</div>
+    <div class="sb-link" onclick="goTo(10)" id="sl-10"><div class="sb-num" id="sn-10">11</div>Bot de bienvenida automático</div>
+    <div class="sb-link" onclick="goTo(11)" id="sl-11"><div class="sb-num" id="sn-11">12</div>Bot de estadísticas</div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">📝 Parte 5 — Primer Contenido</div>
+    <div class="sb-link" onclick="goTo(12)" id="sl-12"><div class="sb-num" id="sn-12">13</div>Tu primer pick publicado</div>
+    <div class="sb-link" onclick="goTo(13)" id="sl-13"><div class="sb-num" id="sn-13">14</div>Calendario de publicaciones</div>
+    <div class="sb-link" onclick="goTo(14)" id="sl-14"><div class="sb-num" id="sn-14">15</div>Cómo subir imágenes y videos</div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">📣 Parte 6 — Primeros Miembros</div>
+    <div class="sb-link" onclick="goTo(15)" id="sl-15"><div class="sb-num" id="sn-15">16</div>Invitar los primeros 50</div>
+    <div class="sb-link" onclick="goTo(16)" id="sl-16"><div class="sb-num" id="sn-16">17</div>Conectar con redes sociales</div>
+    <div class="sb-link" onclick="goTo(17)" id="sl-17"><div class="sb-num" id="sn-17">18</div>Rutina diaria del canal</div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">🏆 Final</div>
+    <div class="sb-link" onclick="goTo(18)" id="sl-18"><div class="sb-num" id="sn-18">19</div>Checklist final — ¡Listo!</div>
+  </div>
+</aside>
+
+<!-- ═══ CONTENT ═══ -->
+<main class="content">
+
+<!-- ══ CAP 0: QUÉ ES TELEGRAM ══ -->
+<div class="chapter active" id="ch-0">
+  <div class="ch-num">01</div>
+  <span class="ch-tag">Parte 1 — Lo básico antes de empezar</span>
+  <h1 class="ch-title">¿QUÉ ES <span>TELEGRAM</span>?</h1>
+  <p class="ch-desc">Antes de crear nada, necesitas entender exactamente qué vas a usar y por qué es la herramienta perfecta para tu negocio de apuestas deportivas. Esto te toma 3 minutos de leer.</p>
+
+  <div class="tip tg">
+    <span class="tip-icon">📱</span>
+    <div>
+      <div class="tip-t">Telegram en palabras simples</div>
+      <div class="tip-d">Telegram es como WhatsApp, pero con superpoderes. Puedes crear <strong>canales</strong> donde tú publicas y miles de personas leen. Es GRATIS, no tiene límite de miembros, y es la herramienta #1 de los mejores canales de apuestas del mundo.</div>
+    </div>
+  </div>
+
+  <div class="g3" style="margin:28px 0;">
+    <div class="info-card">
+      <span class="info-card-icon">📢</span>
+      <div class="info-card-title" style="color:var(--tg);">Canal Público (FREE)</div>
+      <div class="info-card-desc">Es como una radio. Tú publicas, todos escuchan. Cualquier persona puede unirse gratis con un link. Aquí publicas tus 2 picks diarios gratuitos.</div>
+    </div>
+    <div class="info-card">
+      <span class="info-card-icon">🔒</span>
+      <div class="info-card-title" style="color:var(--gold);">Canal Privado (PREMIUM)</div>
+      <div class="info-card-desc">Solo entra quien paga. Tú tienes el control total. Aquí publicas los picks exclusivos, análisis completo y el grupo VIP de debate.</div>
+    </div>
+    <div class="info-card">
+      <span class="info-card-icon">💬</span>
+      <div class="info-card-title" style="color:var(--green);">Grupo de Debate</div>
+      <div class="info-card-desc">Como un chat de WhatsApp, pero para tus miembros Premium. Todos pueden hablar entre sí, preguntar y debatir picks. Genera comunidad y retención.</div>
+    </div>
+  </div>
+
+  <div class="tip gold">
+    <span class="tip-icon">💡</span>
+    <div>
+      <div class="tip-t">La estructura exacta que vas a crear HOY</div>
+      <div class="tip-d">
+        <strong>1.</strong> Canal FREE público: <code>@ApuestasSegurasVIP</code> — gratis, para atraer suscriptores<br>
+        <strong>2.</strong> Canal Premium privado — de pago, $15/mes, para ganar dinero<br>
+        <strong>3.</strong> Grupo de debate Premium — solo para los que pagan<br><br>
+        El canal FREE es el <strong>"anzuelo"</strong>. El Premium es el <strong>"negocio"</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;">
+    <div style="font-size:14px;font-weight:800;margin-bottom:16px;">📋 Lo que necesitas antes de empezar:</div>
+    <div class="checklist" id="cl-0">
+      <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">📱 Un celular (Android o iPhone) — cualquier modelo sirve</div></div>
+      <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">📞 Un número de celular activo (el tuyo está perfecto)</div></div>
+      <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">🌐 Conexión a internet (WiFi o datos móviles)</div></div>
+      <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">⏰ Aproximadamente 2 horas para configurar todo</div></div>
+      <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">📧 Un email activo (para registrar las otras apps)</div></div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-next" onclick="goTo(1)">Siguiente: Instalar Telegram →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 1: INSTALAR TELEGRAM ══ -->
+<div class="chapter" id="ch-1">
+  <div class="ch-num">02</div>
+  <span class="ch-tag">Parte 1 — Instalación</span>
+  <h1 class="ch-title">INSTALAR <span>TELEGRAM</span></h1>
+  <p class="ch-desc">Vamos a instalar Telegram en tu celular. Si ya lo tienes instalado, sáltate al paso 3. Esto toma menos de 5 minutos.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 5 minutos</span>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-tg">1</div>
+      <div class="micro-content">
+        <div class="micro-title">📱 Abre la tienda de apps de tu celular</div>
+        <div class="micro-desc">
+          Si tienes <strong>Android</strong> → abre <strong>Google Play Store</strong> (ícono de triángulo de colores)<br>
+          Si tienes <strong>iPhone</strong> → abre <strong>App Store</strong> (ícono azul con "A")
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">2</div>
+      <div class="micro-content">
+        <div class="micro-title">🔍 Busca "Telegram"</div>
+        <div class="micro-desc">
+          Toca la barra de búsqueda arriba → escribe <code>Telegram</code> → presiona buscar.<br>
+          Vas a ver el resultado con el ícono de <strong>un avión de papel blanco en fondo azul</strong>. Ese es el correcto.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">3</div>
+      <div class="micro-content">
+        <div class="micro-title">⬇️ Instala la app</div>
+        <div class="micro-desc">
+          Toca el botón <strong>"Instalar"</strong> (Android) o <strong>"Obtener"</strong> (iPhone).<br>
+          Espera que descargue — puede tomar 1 a 3 minutos según tu internet.<br>
+          Cuando termine, toca <strong>"Abrir"</strong>.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">4</div>
+      <div class="micro-content">
+        <div class="micro-title">💻 También en tu computadora (RECOMENDADO)</div>
+        <div class="micro-desc">
+          Ve a <a href="https://telegram.org" target="_blank">telegram.org</a> desde tu computadora → descarga <strong>"Telegram Desktop"</strong> → instálalo.<br>
+          Tener Telegram en el computador hace <strong>mucho más fácil</strong> publicar picks con imágenes y texto largo. <strong>Muy recomendado.</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip green">
+    <span class="tip-icon">✅</span>
+    <div>
+      <div class="tip-t">¿Cómo sé que instalé el correcto?</div>
+      <div class="tip-d">El ícono oficial de Telegram es un <strong>avión de papel blanco sobre fondo azul</strong>. El nombre del desarrollador dice <strong>"Telegram FZ-LLC"</strong>. Si ves ese ícono en tu pantalla, ¡perfecto, pasemos al siguiente paso!</div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(0)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(2)">Siguiente: Crear tu cuenta →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 2: CREAR CUENTA ══ -->
+<div class="chapter" id="ch-2">
+  <div class="ch-num">03</div>
+  <span class="ch-tag">Parte 1 — Tu cuenta personal</span>
+  <h1 class="ch-title">CREAR TU <span>CUENTA</span></h1>
+  <p class="ch-desc">Tu cuenta personal de Telegram es la "persona" detrás del canal. Nadie la ve excepto tú, pero necesitas tenerla para poder crear los canales.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 5 minutos</span>
+
+  <div class="tip red">
+    <span class="tip-icon">⚠️</span>
+    <div>
+      <div class="tip-t">MUY IMPORTANTE — Lee esto antes</div>
+      <div class="tip-d">Usa un número de celular REAL que sea tuyo. Telegram te enviará un código por SMS para verificar que eres tú. Sin ese código, no puedes crear la cuenta.</div>
+    </div>
+  </div>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-tg">1</div>
+      <div class="micro-content">
+        <div class="micro-title">📱 Abre Telegram y toca "Start Messaging"</div>
+        <div class="micro-desc">Cuando abres Telegram por primera vez, verás una pantalla azul con un botón. Tócalo. Si ya está en español dirá <strong>"Iniciar sesión"</strong>.</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">2</div>
+      <div class="micro-content">
+        <div class="micro-title">🌍 Selecciona tu país</div>
+        <div class="micro-desc">
+          Toca el campo de país → busca <strong>Colombia</strong> (o tu país) → selecciónalo.<br>
+          El código de Colombia es <code>+57</code>. Se llena automáticamente.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">3</div>
+      <div class="micro-content">
+        <div class="micro-title">📞 Escribe tu número de celular</div>
+        <div class="micro-desc">
+          Escribe tu número <strong>sin el +57</strong> al inicio — solo los 10 dígitos.<br>
+          Ejemplo: si tu número es 3001234567, escribe <code>3001234567</code><br>
+          Toca el botón azul de continuar (flecha →)
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">4</div>
+      <div class="micro-content">
+        <div class="micro-title">📨 Ingresa el código SMS</div>
+        <div class="micro-desc">
+          Telegram te enviará un SMS con un código de <strong>5 números</strong>.<br>
+          Abre tus mensajes de texto → busca el mensaje de Telegram → copia el código → pégalo en Telegram.<br>
+          <strong>Si no llega el SMS en 60 segundos,</strong> toca "Reenviar código".
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">5</div>
+      <div class="micro-content">
+        <div class="micro-title">✍️ Pon tu nombre y apellido</div>
+        <div class="micro-desc">
+          <strong>Nombre:</strong> Apuestas Seguras (o tu nombre real — solo tú lo ves)<br>
+          <strong>Apellido:</strong> Sports (o déjalo vacío)<br>
+          Toca <strong>"Listo"</strong> o la flecha →<br><br>
+          🎉 <strong>¡Ya tienes tu cuenta de Telegram!</strong>
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">6</div>
+      <div class="micro-content">
+        <div class="micro-title">🔐 Configura una contraseña de seguridad (IMPORTANTE)</div>
+        <div class="micro-desc">
+          Ve a <strong>Menú (☰) → Configuración → Privacidad y Seguridad → Verificación en dos pasos</strong><br>
+          Pon una contraseña que recuerdes. Esto protege tu cuenta de hackers.<br>
+          <strong>¡No la olvides!</strong> Si pierdes acceso, pierdes el canal.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(1)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(3)">Siguiente: Crear Canal Público →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 3: CANAL PÚBLICO ══ -->
+<div class="chapter" id="ch-3">
+  <div class="ch-num">04</div>
+  <span class="ch-tag">Parte 2 — Canal FREE Público</span>
+  <h1 class="ch-title">CREAR EL CANAL <span>PÚBLICO</span></h1>
+  <p class="ch-desc">Este es tu canal gratuito. Cualquier persona en el mundo puede unirse con un link. Aquí publicas 2 picks diarios. Es la puerta de entrada a tu negocio.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 10 minutos</span>
+
+  <div class="tip tg">
+    <span class="tip-icon">📢</span>
+    <div>
+      <div class="tip-t">¿Qué es un "Canal" en Telegram?</div>
+      <div class="tip-d">Un canal es como una página de Facebook, pero mejor. <strong>Solo tú puedes publicar.</strong> Los seguidores solo leen. No hay comentarios (a menos que tú quieras). Perfecto para publicar picks de manera ordenada y profesional.</div>
+    </div>
+  </div>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-tg">1</div>
+      <div class="micro-content">
+        <div class="micro-title">➕ Toca el ícono de lápiz o "Nuevo"</div>
+        <div class="micro-desc">
+          En <strong>Android:</strong> toca el ícono de lápiz (✏️) abajo a la derecha<br>
+          En <strong>iPhone:</strong> toca el ícono de lápiz arriba a la derecha<br>
+          En <strong>PC:</strong> toca el ícono de lápiz al lado de la barra de búsqueda
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">2</div>
+      <div class="micro-content">
+        <div class="micro-title">📢 Selecciona "Nuevo Canal"</div>
+        <div class="micro-desc">
+          Verás un menú con opciones: <strong>Nuevo grupo, Nuevo canal, Nuevo contacto.</strong><br>
+          Toca <strong>"Nuevo Canal"</strong> (o "New Channel" si está en inglés).
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">3</div>
+      <div class="micro-content">
+        <div class="micro-title">✍️ Escribe el nombre del canal</div>
+        <div class="micro-desc">
+          En el campo "Nombre del canal" escribe exactamente:
+        </div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--gold);">Nombre del canal — copia esto exacto</span><button class="cbtn" onclick="cpText(this,'Apuestas Seguras Sports 🏆')">📋 Copiar</button></div>
+        <div class="copy-box">Apuestas Seguras Sports 🏆</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">4</div>
+      <div class="micro-content">
+        <div class="micro-title">📝 Escribe la descripción corta</div>
+        <div class="micro-desc">Debajo del nombre hay un campo de descripción. Escribe esto:</div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--gold);">Descripción del canal</span><button class="cbtn" onclick="cpText(this,'⚽🏀⚾🎾🏓 Picks deportivos GRATIS con análisis real. Fútbol · NBA · Baseball · Tenis · Tenis Mesa. Canal Premium disponible 💎')">📋 Copiar</button></div>
+        <div class="copy-box">⚽🏀⚾🎾🏓 Picks deportivos GRATIS con análisis real.
+Fútbol · NBA · Baseball · Tenis · Tenis Mesa.
+Canal Premium disponible 💎</div>
+        <div class="micro-desc" style="margin-top:8px;">Toca la flecha → para continuar.</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-green">5</div>
+      <div class="micro-content">
+        <div class="micro-title">🌐 Elige "Canal Público"</div>
+        <div class="micro-desc">
+          Verás dos opciones:<br>
+          ✅ <strong>Canal Público</strong> — elige ESTE. Cualquiera puede unirse.<br>
+          ❌ Canal Privado — ese es para el Premium (lo haremos después).<br><br>
+          Toca <strong>"Canal Público"</strong>.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-green">6</div>
+      <div class="micro-content">
+        <div class="micro-title">🔗 Escribe el enlace del canal (username)</div>
+        <div class="micro-desc">
+          Este es el link único con el que la gente te encuentra. Escribe:
+        </div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--tg);">Username del canal</span><button class="cbtn" onclick="cpText(this,'ApuestasSegurasVIP')">📋 Copiar</button></div>
+        <div class="copy-box">ApuestasSegurasVIP</div>
+        <div class="micro-desc" style="margin-top:8px;">
+          Si ese nombre ya está tomado, prueba: <code>ApuestasSeguras2026</code> o <code>ASports_VIP</code><br>
+          Cuando el texto se pone <strong>verde</strong>, significa que está disponible ✅<br>
+          Toca <strong>"Listo"</strong> o la marca de verificación ✓
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip green">
+    <span class="tip-icon">🎉</span>
+    <div>
+      <div class="tip-t">¡Tu canal FREE ya existe!</div>
+      <div class="tip-d">Ahora tienes un canal en <strong>t.me/ApuestasSegurasVIP</strong>. Todavía está vacío y sin diseño — en los próximos pasos lo convertimos en algo profesional. ¡Vas muy bien!</div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(2)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(4)">Siguiente: Foto y diseño →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 4: FOTO Y NOMBRE ══ -->
+<div class="chapter" id="ch-4">
+  <div class="ch-num">05</div>
+  <span class="ch-tag">Parte 2 — Diseño del canal</span>
+  <h1 class="ch-title">FOTO Y <span>DISEÑO</span></h1>
+  <p class="ch-desc">La foto de perfil del canal es lo primero que ven todos. Un canal sin foto parece abandonado. Vamos a crear y subir una foto profesional en menos de 15 minutos.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 15 minutos</span>
+
+  <div style="font-size:15px;font-weight:800;margin-bottom:16px;">📸 PASO 1 — Crear la foto de perfil en Canva (GRATIS)</div>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-gold">1</div>
+      <div class="micro-content">
+        <div class="micro-title">🖥️ Ve a canva.com desde tu computadora o celular</div>
+        <div class="micro-desc">Abre <a href="https://canva.com" target="_blank">canva.com</a> → crea cuenta gratis con Google → entra al editor.</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">2</div>
+      <div class="micro-content">
+        <div class="micro-title">🔲 Crea un diseño cuadrado 500×500</div>
+        <div class="micro-desc">
+          Toca <strong>"Crear diseño"</strong> → toca <strong>"Tamaño personalizado"</strong> → escribe <code>500</code> ancho y <code>500</code> alto → unidad: píxeles → toca <strong>"Crear nuevo diseño"</strong>.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">3</div>
+      <div class="micro-content">
+        <div class="micro-title">🎨 Diseña la foto — Sigue estos pasos exactos</div>
+        <div class="micro-desc">
+          <strong>Fondo:</strong> Toca el fondo blanco → arriba aparece "Color del fondo" → escribe <code>#060B18</code> (negro oscuro) → Enter<br><br>
+          <strong>Emoji trofeo:</strong> Toca "Texto" → escribe <code>🏆</code> → aumenta el tamaño a 120 → centra en la parte de arriba<br><br>
+          <strong>Nombre:</strong> Agrega texto → escribe <code>APUESTAS</code> → fuente <strong>Bebas Neue</strong> → tamaño 52 → color dorado <code>#D4A843</code><br><br>
+          <strong>Segunda línea:</strong> Agrega texto → escribe <code>SEGURAS</code> → misma fuente → tamaño 52 → color blanco<br><br>
+          <strong>Tercera línea:</strong> Agrega texto → escribe <code>SPORTS</code> → tamaño 32 → color <code>#D4A843</code> → espaciado de letras aumentado
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">4</div>
+      <div class="micro-content">
+        <div class="micro-title">⬇️ Descarga la imagen</div>
+        <div class="micro-desc">
+          Toca <strong>"Compartir"</strong> (arriba a la derecha) → <strong>"Descargar"</strong> → tipo de archivo: <strong>PNG</strong> → toca <strong>"Descargar"</strong>.<br>
+          Guarda el archivo, lo necesitas en el siguiente paso.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-size:15px;font-weight:800;margin:28px 0 16px;">📤 PASO 2 — Subir la foto al canal de Telegram</div>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-tg">5</div>
+      <div class="micro-content">
+        <div class="micro-title">⚙️ Entra a la configuración del canal</div>
+        <div class="micro-desc">
+          En Telegram, abre tu canal → toca el <strong>nombre del canal</strong> arriba → toca el ícono de lápiz ✏️ (editar).<br>
+          En PC: toca el nombre del canal → toca "Editar".
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">6</div>
+      <div class="micro-content">
+        <div class="micro-title">📷 Toca el ícono de cámara / foto</div>
+        <div class="micro-desc">
+          Verás un círculo gris con un ícono de cámara 📷 → tócalo → selecciona <strong>"Seleccionar foto"</strong> → busca la imagen que descargaste de Canva → selecciónala → toca <strong>"Guardar"</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip gold">
+    <span class="tip-icon">🎨</span>
+    <div>
+      <div class="tip-t">¿No sabes diseñar? Usa esta alternativa más fácil</div>
+      <div class="tip-d">En Canva, busca en la barra de búsqueda: <strong>"logo deportivo"</strong> → filtra por oscuro/negro → personaliza el texto con el nombre del canal → descarga. También puedes buscar en Canva la plantilla <strong>"Icono de canal de Telegram"</strong> — ya tiene el tamaño correcto.</div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(3)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(5)">Siguiente: Descripción completa →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 5: DESCRIPCIÓN ══ -->
+<div class="chapter" id="ch-5">
+  <div class="ch-num">06</div>
+  <span class="ch-tag">Parte 2 — Configuración del canal</span>
+  <h1 class="ch-title">DESCRIPCIÓN <span>COMPLETA</span></h1>
+  <p class="ch-desc">La descripción es lo que la gente lee ANTES de unirse al canal. Una buena descripción convierte visitantes en suscriptores. Aquí tienes la descripción lista para copiar y pegar.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 10 minutos</span>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-tg">1</div>
+      <div class="micro-content">
+        <div class="micro-title">⚙️ Entra a editar el canal</div>
+        <div class="micro-desc">
+          Abre tu canal → toca el nombre arriba → toca ✏️ (editar) → busca el campo <strong>"Descripción"</strong>.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">2</div>
+      <div class="micro-content">
+        <div class="micro-title">📝 Copia y pega esta descripción EXACTA</div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--tg);">Descripción del Canal FREE — Copia y pega</span><button class="cbtn" onclick="cp(this,'desc-free')">📋 Copiar</button></div>
+        <div class="copy-box" id="desc-free">🏆 APUESTAS SEGURAS SPORTS
+
+⚽🏀⚾🎾🏓 Picks deportivos gratuitos con análisis real.
+
+📌 LO QUE ENCUENTRAS AQUÍ:
+▸ 2 picks GRATIS todos los días
+▸ Análisis con estadísticas reales
+▸ Resultados 100% transparentes
+▸ Educación para apostar mejor
+▸ Fútbol · NBA · Baseball · Tenis · Tenis Mesa
+
+🎯 MI COMPROMISO:
+Sin garantías falsas. Solo análisis honesto,
+constancia y transparencia total.
+
+💎 Canal Premium disponible:
+↳ 5-8 picks/día · Análisis completo · $15 USD/mes
+
+⚠️ Solo para mayores de 18 años.
+Las apuestas implican riesgo económico real.</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">3</div>
+      <div class="micro-content">
+        <div class="micro-title">💾 Guarda los cambios</div>
+        <div class="micro-desc">
+          Después de pegar la descripción → toca el botón <strong>"Guardar"</strong> (marca ✓ o botón azul).<br>
+          ¡Listo! La descripción ya aparece cuando alguien busca tu canal.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">4</div>
+      <div class="micro-content">
+        <div class="micro-title">📌 Crea un enlace de invitación bonito</div>
+        <div class="micro-desc">
+          Tu canal ya tiene el enlace <code>t.me/ApuestasSegurasVIP</code><br>
+          Este es el link que vas a compartir en Facebook, Instagram, WhatsApp y TikTok.<br>
+          Guárdalo en los favoritos de tu celular — lo usarás TODO el tiempo.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(4)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(6)">Siguiente: Post de bienvenida →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 6: BIENVENIDA ══ -->
+<div class="chapter" id="ch-6">
+  <div class="ch-num">07</div>
+  <span class="ch-tag">Parte 2 — Primer contenido</span>
+  <h1 class="ch-title">POST DE <span>BIENVENIDA</span></h1>
+  <p class="ch-desc">El primer post que publiques en tu canal es el más importante. Lo primero que leen los nuevos suscriptores. Aquí tienes el texto exacto listo para publicar.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 5 minutos</span>
+
+  <div class="tip tg">
+    <span class="tip-icon">📌</span>
+    <div>
+      <div class="tip-t">¿Cómo fijar un mensaje en el canal?</div>
+      <div class="tip-d">Después de publicar el post de bienvenida, <strong>mantenlo presionado</strong> (hold) → toca <strong>"Fijar mensaje"</strong>. Así SIEMPRE aparecerá arriba cuando alguien entre al canal. Los nuevos suscriptores lo ven primero.</div>
+    </div>
+  </div>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-tg">1</div>
+      <div class="micro-content">
+        <div class="micro-title">📱 Abre tu canal en Telegram</div>
+        <div class="micro-desc">Toca el nombre del canal para entrar → verás la barra de texto abajo (donde escribes mensajes).</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">2</div>
+      <div class="micro-content">
+        <div class="micro-title">📝 Copia este texto y pégalo en el chat</div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--gold);">POST DE BIENVENIDA — Primer mensaje del canal</span><button class="cbtn" onclick="cp(this,'post-bienvenida')">📋 Copiar</button></div>
+        <div class="copy-box" id="post-bienvenida">🏆 ¡BIENVENIDOS A APUESTAS SEGURAS SPORTS!
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Hoy empieza algo diferente.
+
+En este canal NO vas a encontrar:
+❌ "100% garantizado" (eso es mentira)
+❌ Pantallazos editados de victorias
+❌ Picks sin explicación del por qué
+
+Lo que SÍ vas a encontrar:
+✅ 2 picks GRATIS diarios con análisis real
+✅ Estadísticas, forma, lesiones → todo explicado
+✅ Resultados publicados: ganados Y perdidos
+✅ Educación para apostar de forma inteligente
+✅ 5 deportes: ⚽🏀⚾🎾🏓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 MI COMPROMISO CONTIGO:
+Transparencia total. Sin filtros. Sin mentiras.
+Si el pick falla, lo publicamos y explicamos por qué.
+Así se construye confianza real.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💎 ¿Quieres más picks y análisis completo?
+El Canal Premium está disponible:
+↳ 5-8 picks/día con análisis estadístico completo
+↳ Picks en vivo (Live Betting)
+↳ Parlays del fin de semana
+↳ Grupo exclusivo de debate
+↳ Solo $15 USD/mes
+
+📲 Comparte este canal con alguien que apueste 🙏
+
+⚠️ Solo mayores de 18 años. Apuesta solo lo que puedas perder.</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">3</div>
+      <div class="micro-content">
+        <div class="micro-title">📤 Publica el mensaje</div>
+        <div class="micro-desc">
+          Pega el texto en la barra de mensaje → revisa que esté completo → toca el botón de enviar <strong>►</strong><br>
+          El mensaje aparece en el canal.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-green">4</div>
+      <div class="micro-content">
+        <div class="micro-title">📌 Fija el mensaje</div>
+        <div class="micro-desc">
+          <strong>En celular:</strong> Mantén presionado el mensaje → aparece un menú → toca <strong>"Fijar"</strong> → toca <strong>"Fijar para todos"</strong><br>
+          <strong>En PC:</strong> Clic derecho sobre el mensaje → <strong>"Fijar mensaje"</strong><br>
+          Ahora siempre aparecerá arriba del canal. ✅
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(5)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(7)">Siguiente: Canal Premium →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 7: CANAL PREMIUM ══ -->
+<div class="chapter" id="ch-7">
+  <div class="ch-num">08</div>
+  <span class="ch-tag">Parte 3 — Canal PREMIUM</span>
+  <h1 class="ch-title">CANAL <span>PREMIUM</span> 💎</h1>
+  <p class="ch-desc">Ahora creas el canal privado donde la gente PAGA para entrar. Este es tu negocio real. Los pasos son casi iguales que el canal FREE, con una diferencia clave: este es PRIVADO.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 15 minutos</span>
+
+  <div class="tip gold">
+    <span class="tip-icon">💎</span>
+    <div>
+      <div class="tip-t">¿Qué diferencia tiene el canal Premium del canal FREE?</div>
+      <div class="tip-d"><strong>Canal FREE:</strong> público, cualquiera entra, tú no controlas quién entra.<br><strong>Canal Premium:</strong> privado, <strong>solo entra quien TÚ invitas</strong> con un link especial. Cuando alguien paga, le mandas ese link. Si cancela, eliminas del canal.</div>
+    </div>
+  </div>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-gold">1</div>
+      <div class="micro-content">
+        <div class="micro-title">➕ Crear nuevo canal (igual que antes)</div>
+        <div class="micro-desc">
+          Toca el ícono de lápiz ✏️ → <strong>"Nuevo Canal"</strong>
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">2</div>
+      <div class="micro-content">
+        <div class="micro-title">✍️ Nombre del canal Premium</div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--gold);">Nombre exacto</span><button class="cbtn" onclick="cpText(this,'💎 Apuestas Seguras Sports PREMIUM')">📋 Copiar</button></div>
+        <div class="copy-box">💎 Apuestas Seguras Sports PREMIUM</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">3</div>
+      <div class="micro-content">
+        <div class="micro-title">📝 Descripción del canal Premium</div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--gold);">Descripción Premium</span><button class="cbtn" onclick="cp(this,'desc-premium')">📋 Copiar</button></div>
+        <div class="copy-box" id="desc-premium">Canal VIP exclusivo para miembros Premium.
+
+✅ 5-8 picks diarios con análisis completo
+✅ Análisis H2H, lesiones, estadísticas avanzadas
+✅ Picks en vivo (Live Betting) con alertas
+✅ Parlay premium de fin de semana
+✅ Acceso al grupo de debate VIP
+✅ Reporte mensual verificado
+
+💰 $15 USD/mes · Sin contrato · Cancela cuando quieras
+
+⚠️ +18 · Solo adultos · Apuesta responsablemente</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-red">4</div>
+      <div class="micro-content">
+        <div class="micro-title">🔒 Selecciona "Canal PRIVADO" — MUY IMPORTANTE</div>
+        <div class="micro-desc">
+          Cuando te pregunte el tipo de canal:<br>
+          ✅ Selecciona <strong>"Canal Privado"</strong> (NO el público)<br><br>
+          Un canal privado no tiene username público. Solo se accede con un link especial que TÚ generas. Esto es lo que te permite controlar quién entra.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-green">5</div>
+      <div class="micro-content">
+        <div class="micro-title">🔗 Genera el link de invitación privado</div>
+        <div class="micro-desc">
+          Entra al canal Premium → toca el nombre → ✏️ Editar → <strong>"Enlace de invitación"</strong> → toca <strong>"Generar enlace"</strong>.<br>
+          Obtendrás un link tipo: <code>https://t.me/+AbcXyz123456</code><br><br>
+          <strong>⚠️ GUARDA ESTE LINK en un lugar seguro.</strong> Es el que le mandas a quien paga. Si lo borras, se genera uno nuevo automáticamente.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">6</div>
+      <div class="micro-content">
+        <div class="micro-title">📌 Publica el post de bienvenida Premium</div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--gold);">Post bienvenida Premium</span><button class="cbtn" onclick="cp(this,'post-premium-bienvenida')">📋 Copiar</button></div>
+        <div class="copy-box" id="post-premium-bienvenida">💎 BIENVENIDO AL CANAL PREMIUM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Gracias por confiar en Apuestas Seguras Sports.
+
+Aquí recibirás:
+✅ 5-8 picks diarios con análisis COMPLETO
+✅ Análisis estadístico + H2H + lesiones + forma
+✅ Picks en vivo con alertas urgentes
+✅ Parlays del fin de semana (alta cuota)
+✅ Acceso al grupo de debate VIP
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📅 Publicamos picks:
+▸ Mañana: 8am–12pm (hora Colombia)
+▸ Tarde: picks en vivo cuando surgen
+▸ Sábados y domingos: máxima actividad
+
+📊 Reporte mensual: 1ro de cada mes
+(Resultados 100% transparentes)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤝 Grupo de debate VIP:
+[Aquí pones el link del grupo cuando lo crees]
+
+⚠️ Apuesta con responsabilidad. Solo +18.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(6)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(8)">Siguiente: Configurar Premium →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 8: CONFIG PREMIUM ══ -->
+<div class="chapter" id="ch-8">
+  <div class="ch-num">09</div>
+  <span class="ch-tag">Parte 3 — Canal Premium</span>
+  <h1 class="ch-title">CONFIGURAR EL <span>PREMIUM</span></h1>
+  <p class="ch-desc">Ahora vamos a crear el grupo de debate VIP y configurar los detalles importantes del canal Premium para que sea 100% profesional.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 15 minutos</span>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-gold">1</div>
+      <div class="micro-content">
+        <div class="micro-title">💬 Crear el Grupo de Debate VIP</div>
+        <div class="micro-desc">
+          Toca ✏️ → <strong>"Nuevo Grupo"</strong> → nombre:
+        </div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--gold);">Nombre del grupo VIP</span><button class="cbtn" onclick="cpText(this,'🔥 ASS · Debate VIP Premium')">📋 Copiar</button></div>
+        <div class="copy-box">🔥 ASS · Debate VIP Premium</div>
+        <div class="micro-desc" style="margin-top:8px;">
+          Agrégate a ti mismo como miembro → crea el grupo.<br>
+          Luego ve a la configuración del grupo → <strong>Historia del grupo → Privacidad → Solo miembros</strong><br>
+          Genera el link de invitación de este grupo también.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">2</div>
+      <div class="micro-content">
+        <div class="micro-title">🔗 Vincula el grupo al canal Premium</div>
+        <div class="micro-desc">
+          Entra al canal Premium → toca el nombre → ✏️ Editar → busca <strong>"Grupo de discusión"</strong> → toca → selecciona el grupo VIP que acabas de crear.<br>
+          Esto conecta el canal (donde tú publicas) con el grupo (donde todos hablan).
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">3</div>
+      <div class="micro-content">
+        <div class="micro-title">🛡️ Configura quién puede agregar miembros</div>
+        <div class="micro-desc">
+          Canal Premium → Editar → <strong>Administradores</strong> → asegúrate que SOLO TÚ puedas agregar miembros.<br>
+          Así nadie puede compartir el link de pago sin pagar.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-green">4</div>
+      <div class="micro-content">
+        <div class="micro-title">📋 Registra en una hoja quién paga</div>
+        <div class="micro-desc">
+          Abre <a href="https://sheets.google.com" target="_blank">Google Sheets</a> (gratis) → crea una hoja con estas columnas:<br>
+          <code>Nombre · Usuario Telegram · Fecha pago · Próximo pago · Monto</code><br><br>
+          Cada vez que alguien pague, lo agregas aquí. Cuando su mes venza, sabes a quién eliminar del canal si no renueva.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(7)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(9)">Siguiente: Sistema de cobro →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 9: COBROS ══ -->
+<div class="chapter" id="ch-9">
+  <div class="ch-num">10</div>
+  <span class="ch-tag">Parte 3 — Monetización</span>
+  <h1 class="ch-title">SISTEMA DE <span>COBRO</span></h1>
+  <p class="ch-desc">¿Cómo va a pagarte la gente los $15 USD del canal Premium? Aquí tienes las 4 formas más fáciles, explicadas paso a paso. Empieza con la que ya tienes disponible.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 20 minutos</span>
+
+  <div class="g2">
+    <div class="info-card" style="border-color:rgba(34,197,94,.2);">
+      <span class="info-card-icon">💚</span>
+      <div class="info-card-title" style="color:var(--green);">Opción 1 — Nequi / Daviplata (Colombia)</div>
+      <div class="info-card-desc">La más fácil si estás en Colombia. La gente ya sabe usarlo. <strong>Costo: GRATIS.</strong><br><br>
+      Proceso: dan tu número de Nequi → ellos te transfieren → tú verificas → les mandas el link del canal Premium.</div>
+    </div>
+    <div class="info-card" style="border-color:rgba(212,168,67,.2);">
+      <span class="info-card-icon">💛</span>
+      <div class="info-card-title" style="color:var(--gold);">Opción 2 — Binance Pay (USDT)</div>
+      <div class="info-card-desc">Para recibir en dólares digitales. Perfecto para suscriptores de otros países LatAm. <strong>Sin comisión.</strong><br><br>
+      Descarga Binance → crea cuenta gratis → usa tu ID de Binance Pay para recibir pagos.</div>
+    </div>
+    <div class="info-card" style="border-color:rgba(59,130,246,.2);">
+      <span class="info-card-icon">💙</span>
+      <div class="info-card-title" style="color:var(--blue);">Opción 3 — PayPal</div>
+      <div class="info-card-desc">Conocido a nivel mundial. Cualquier tarjeta de crédito/débito puede pagarte. <strong>Comisión: ~3.5%.</strong><br><br>
+      Crea cuenta en paypal.com → activa pagos → comparte tu link de pago paypal.me/tuusuario</div>
+    </div>
+    <div class="info-card" style="border-color:rgba(38,165,228,.2);">
+      <span class="info-card-icon">⭐</span>
+      <div class="info-card-title" style="color:var(--tg);">Opción 4 — Telegram Stars (Nativo)</div>
+      <div class="info-card-desc">El sistema de pago propio de Telegram. Sin salir de la app. Más fácil para el usuario. <strong>Sin configuración extra.</strong><br><br>
+      Actívalo en: Configuración → Monetización → Suscripciones de pago.</div>
+    </div>
+  </div>
+
+  <div class="tip gold">
+    <span class="tip-icon">🔑</span>
+    <div>
+      <div class="tip-t">¿Cuál usar primero?</div>
+      <div class="tip-d"><strong>Colombia:</strong> Nequi o Daviplata primero — todos lo tienen.<br><strong>Otros países:</strong> Binance Pay o PayPal.<br><strong>Ideal:</strong> Ten 2 métodos activos para que nadie se quede sin poder pagar. Publica los métodos de pago en la descripción del canal Premium.</div>
+    </div>
+  </div>
+
+  <div style="font-size:14px;font-weight:800;margin:24px 0 12px;">📝 Texto para publicar los métodos de pago:</div>
+  <div class="copy-box-label"><span style="color:var(--gold);">Post de métodos de pago — Canal FREE y redes sociales</span><button class="cbtn" onclick="cp(this,'post-pagos')">📋 Copiar</button></div>
+  <div class="copy-box" id="post-pagos">💎 CÓMO UNIRTE AL CANAL PREMIUM
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ LO QUE INCLUYE:
+▸ 5-8 picks diarios con análisis completo
+▸ Picks en vivo · Parlays · Grupo VIP
+▸ Reporte mensual verificado
+
+💰 PRECIO: $15 USD / mes
+(Equivale a ~62,000 COP aprox)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📲 FORMAS DE PAGO:
+
+🟢 Nequi: [TU NÚMERO]
+🟢 Daviplata: [TU NÚMERO]
+🟡 Binance Pay ID: [TU ID]
+🔵 PayPal: paypal.me/[TUUSUARIO]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📩 PASOS:
+1. Realiza el pago por cualquier método
+2. Envía el comprobante a: @[TU_USUARIO_TG]
+3. Recibe el link de acceso al canal VIP
+4. ¡Bienvenido!
+
+⚠️ Sin contrato. Cancelas cuando quieras. +18</div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(8)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(10)">Siguiente: Bot de bienvenida →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 10: BOT BIENVENIDA ══ -->
+<div class="chapter" id="ch-10">
+  <div class="ch-num">11</div>
+  <span class="ch-tag">Parte 4 — Automatización</span>
+  <h1 class="ch-title">BOT DE <span>BIENVENIDA</span></h1>
+  <p class="ch-desc">Un bot es un robot dentro de Telegram que hace cosas automáticas. El bot de bienvenida le manda un mensaje automático a cada persona que se une a tu canal. Parece profesional y ahorra tiempo.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 15 minutos</span>
+
+  <div class="tip tg">
+    <span class="tip-icon">🤖</span>
+    <div>
+      <div class="tip-t">¿Qué hace el bot exactamente?</div>
+      <div class="tip-d">Cuando alguien se une a tu canal, el bot le envía automáticamente un mensaje personalizado con: bienvenida + información del canal + link al Premium. <strong>Tú no tienes que hacer nada.</strong> Trabaja 24/7 mientras duermes.</div>
+    </div>
+  </div>
+
+  <div style="font-size:15px;font-weight:800;margin-bottom:16px;">🤖 Configurar @MissRose_bot (el más fácil)</div>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-tg">1</div>
+      <div class="micro-content">
+        <div class="micro-title">🔍 Busca el bot @Rose en Telegram</div>
+        <div class="micro-desc">
+          En la barra de búsqueda de Telegram escribe: <code>@MissRose_bot</code><br>
+          Toca el resultado → toca <strong>"Iniciar"</strong> o <strong>"Start"</strong>.<br>
+          El bot te responderá con un menú de opciones.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">2</div>
+      <div class="micro-content">
+        <div class="micro-title">➕ Agrega el bot a tu canal</div>
+        <div class="micro-desc">
+          Ve a tu canal FREE → toca el nombre → <strong>Administradores</strong> → <strong>"Agregar administrador"</strong> → busca <code>@MissRose_bot</code> → selecciónalo → dale permiso de <strong>"Publicar mensajes"</strong> → toca <strong>"Guardar"</strong>.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">3</div>
+      <div class="micro-content">
+        <div class="micro-title">⚙️ Configura el mensaje de bienvenida</div>
+        <div class="micro-desc">
+          En el chat con @MissRose_bot escribe: <code>/welcome</code><br>
+          El bot te preguntará el mensaje de bienvenida. Copia y envía esto:
+        </div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--tg);">Mensaje de bienvenida automático</span><button class="cbtn" onclick="cp(this,'bot-welcome')">📋 Copiar</button></div>
+        <div class="copy-box" id="bot-welcome">🎉 ¡Bienvenido/a a Apuestas Seguras Sports, {first}!
+
+Nos alegra tenerte aquí 🏆
+
+📌 ¿QUÉ ENCUENTRAS EN ESTE CANAL?
+▸ 2 picks GRATIS todos los días
+▸ Análisis real con estadísticas
+▸ ⚽ Fútbol · 🏀 NBA · ⚾ Baseball · 🎾 Tenis · 🏓 Mesa
+
+💎 ¿QUIERES MÁS PICKS?
+Canal Premium → $15 USD/mes
+↳ 5-8 picks diarios con análisis completo
+↳ Escríbeme: @[TU_USUARIO]
+
+⚠️ Apuesta responsablemente. Solo +18.</div>
+        <div class="micro-desc" style="margin-top:8px;">Nota: <code>{first}</code> es automático — el bot pone el nombre de cada persona que entra.</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-green">4</div>
+      <div class="micro-content">
+        <div class="micro-title">✅ Prueba que funciona</div>
+        <div class="micro-desc">
+          Pídele a un amigo que se una a tu canal usando el link <code>t.me/ApuestasSegurasVIP</code>.<br>
+          Si el bot funciona, tu amigo recibirá el mensaje de bienvenida automáticamente.<br>
+          Si no llega, repite el paso 2 y verifica que el bot tiene permisos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(9)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(11)">Siguiente: Bot de estadísticas →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 11: BOT STATS ══ -->
+<div class="chapter" id="ch-11">
+  <div class="ch-num">12</div>
+  <span class="ch-tag">Parte 4 — Automatización</span>
+  <h1 class="ch-title">VER TUS <span>ESTADÍSTICAS</span></h1>
+  <p class="ch-desc">Telegram tiene estadísticas gratuitas integradas. Te muestra cuántas personas ven tus posts, cuántos suscriptores nuevos tienes cada día, y cuándo es el mejor momento para publicar.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 5 minutos</span>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-tg">1</div>
+      <div class="micro-content">
+        <div class="micro-title">📊 Acceder a las estadísticas del canal</div>
+        <div class="micro-desc">
+          Abre tu canal → toca el nombre del canal arriba → busca el ícono de <strong>gráfica/estadísticas</strong> 📊<br>
+          O ve a: Nombre del canal → <strong>"Estadísticas"</strong><br><br>
+          <strong>Nota:</strong> Las estadísticas aparecen cuando el canal tiene al menos <strong>50 suscriptores</strong>. Antes de eso no están disponibles.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">2</div>
+      <div class="micro-content">
+        <div class="micro-title">📈 Qué significan los números</div>
+        <div class="micro-desc">
+          <strong>Suscriptores:</strong> cuántas personas están en el canal<br>
+          <strong>Vistas por post:</strong> cuántas personas LEYERON cada mensaje<br>
+          <strong>Alcance:</strong> % de suscriptores que ven tus posts<br>
+          <strong>Horas pico:</strong> a qué hora la gente está más activa<br><br>
+          Usa las horas pico para publicar tus picks en el mejor momento.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">3</div>
+      <div class="micro-content">
+        <div class="micro-title">📋 Tu hoja de seguimiento de picks (OBLIGATORIO)</div>
+        <div class="micro-desc">
+          Abre <a href="https://sheets.google.com" target="_blank">Google Sheets</a> → crea una hoja nueva → añade estas columnas:
+        </div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--gold);">Encabezados de la hoja de picks</span><button class="cbtn" onclick="cpText(this,'Fecha | Deporte | Liga | Partido | Pick | Cuota | Stake | Resultado | P/L | Notas')">📋 Copiar</button></div>
+        <div class="copy-box">Fecha | Deporte | Liga | Partido | Pick | Cuota | Stake | Resultado | P/L | Notas</div>
+        <div class="micro-desc" style="margin-top:8px;">Llena esta hoja DESPUÉS DE CADA PARTIDO. Es tu historial verificable — la base de tu credibilidad.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(10)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(12)">Siguiente: Tu primer pick →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 12: PRIMER PICK ══ -->
+<div class="chapter" id="ch-12">
+  <div class="ch-num">13</div>
+  <span class="ch-tag">Parte 5 — Primer Contenido</span>
+  <h1 class="ch-title">TU PRIMER <span>PICK</span></h1>
+  <p class="ch-desc">Este es el momento que todo lo anterior ha preparado. Vamos a publicar tu primer pick real. Aquí está el formato exacto, explicado campo por campo, y cómo publicarlo con imagen.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 20 minutos</span>
+
+  <div class="tip green">
+    <span class="tip-icon">🎯</span>
+    <div>
+      <div class="tip-t">Antes de publicar tu primer pick — Elige un partido de HOY</div>
+      <div class="tip-d">Ve a <a href="https://sofascore.com" target="_blank"><strong>sofascore.com</strong></a> → selecciona el deporte → ve los partidos de hoy → elige uno que conozcas bien → analiza la forma reciente, el H2H y las bajas → eso es tu pick.</div>
+    </div>
+  </div>
+
+  <div style="font-size:15px;font-weight:800;margin-bottom:16px;">📝 PASO 1 — Escribe el pick en este formato</div>
+
+  <div class="copy-box-label"><span style="color:var(--gold);">FORMATO DE PICK — Copia, reemplaza los [corchetes] y publica</span><button class="cbtn" onclick="cp(this,'formato-pick')">📋 Copiar</button></div>
+  <div class="copy-box" id="formato-pick">🏆 APUESTAS SEGURAS SPORTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[EMOJI DEPORTE] [DEPORTE] · [LIGA]
+📅 [DÍA] · ⏰ [HORA COLOMBIA]
+
+🆚 [EQUIPO/JUGADOR A] vs [EQUIPO/JUGADOR B]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ PICK: [TU PREDICCIÓN EXACTA]
+💰 Cuota: [X.XX] · Stake: [⭐ ó ⭐⭐ ó ⭐⭐⭐]
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 ANÁLISIS:
+▸ [Dato 1: forma reciente del equipo favorito]
+▸ [Dato 2: estadística clave o H2H]
+▸ [Dato 3: factor decisivo - lesiones, local, etc]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+💎 Más picks con análisis completo:
+→ Canal Premium · $15/mes · @[TU_USUARIO]
+
+⚠️ Solo +18 · Apuesta responsablemente</div>
+
+  <div style="font-size:15px;font-weight:800;margin:28px 0 16px;">🖼️ PASO 2 — Publicar con imagen (más profesional)</div>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-gold">1</div>
+      <div class="micro-content">
+        <div class="micro-title">🎨 Crea la imagen en Canva (5 minutos)</div>
+        <div class="micro-desc">
+          Ve a <a href="https://canva.com" target="_blank">canva.com</a> → busca la plantilla que creaste antes (el flyer del deporte) → cambia el texto con los datos del partido de hoy → descarga como PNG.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">2</div>
+      <div class="micro-content">
+        <div class="micro-title">📤 Publica la imagen CON el texto en Telegram</div>
+        <div class="micro-desc">
+          En tu canal → toca el clip 📎 → <strong>"Foto o Video"</strong> → selecciona la imagen del pick.<br>
+          <strong>ANTES de enviar:</strong> en el campo de "Agregar texto" (o "Caption") → pega el texto del pick.<br>
+          Toca enviar ►<br><br>
+          Así la imagen y el texto van juntos en un solo mensaje. ¡Profesional!
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-green">3</div>
+      <div class="micro-content">
+        <div class="micro-title">🌙 DESPUÉS DEL PARTIDO — Publica el resultado</div>
+        <div class="micro-desc">Cuando termine el partido, publica el resultado SIN IMPORTAR si ganaste o perdiste:</div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--green);">Post de resultado (si ganó)</span><button class="cbtn" onclick="cp(this,'result-win')">📋 Copiar</button></div>
+        <div class="copy-box" id="result-win">✅ RESULTADO · [DEPORTE]
+━━━━━━━━━━━━━━━━━━━━━
+[EQUIPO A] [RESULTADO] [EQUIPO B]
+
+Nuestro pick: [LO QUE DIJIMOS] ✅ CORRECTO
+Cuota: [X.XX] → ¡GANADO!
+
+📊 Balance del día: [X] picks · [X] ✅ · [X] ❌
+🙏 Mañana seguimos. ¡Gracias por la confianza!
+
+💎 Canal Premium: @[TU_USUARIO] · $15/mes
+⚠️ +18 · Apuesta responsablemente</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(11)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(13)">Siguiente: Calendario de posts →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 13: CALENDARIO ══ -->
+<div class="chapter" id="ch-13">
+  <div class="ch-num">14</div>
+  <span class="ch-tag">Parte 5 — Planificación</span>
+  <h1 class="ch-title">CALENDARIO DE <span>PUBLICACIONES</span></h1>
+  <p class="ch-desc">La consistencia es la clave del éxito. Si publicas todos los días a la misma hora, tus suscriptores se acostumbran a esperarte. Aquí tienes el horario exacto de toda la semana.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 10 minutos para entenderlo</span>
+
+  <div class="screen-mock">
+    <div class="screen-mock-title">📅 HORARIO SEMANAL DEL CANAL</div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+        <thead>
+          <tr style="background:rgba(212,168,67,.08);">
+            <th style="padding:10px 12px;text-align:left;color:var(--gold);font-size:10px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border);">Día</th>
+            <th style="padding:10px 12px;text-align:left;color:var(--gold);font-size:10px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border);">8–10 AM</th>
+            <th style="padding:10px 12px;text-align:left;color:var(--gold);font-size:10px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border);">3–5 PM</th>
+            <th style="padding:10px 12px;text-align:left;color:var(--gold);font-size:10px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border);">9–11 PM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;color:var(--green);font-weight:700;">Lunes</td><td style="padding:10px 12px;color:var(--gray2);">Resumen semana anterior + Pick #1</td><td style="padding:10px 12px;color:var(--gray2);">Post educativo (bankroll/tips)</td><td style="padding:10px 12px;color:var(--gray2);">Resultados del día</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;color:var(--white);font-weight:700;">Martes</td><td style="padding:10px 12px;color:var(--gray2);">Pick #1 + Pick #2</td><td style="padding:10px 12px;color:var(--gray2);">Análisis estadístico</td><td style="padding:10px 12px;color:var(--gray2);">Resultados del día</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(38,165,228,.03);"><td style="padding:10px 12px;color:var(--tg);font-weight:700;">Miércoles ⭐</td><td style="padding:10px 12px;color:var(--gray2);">Pick Champions/NBA destacado</td><td style="padding:10px 12px;color:var(--gray2);">Cuota de valor del día</td><td style="padding:10px 12px;color:var(--gray2);">Resultados + Promo Premium</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;color:var(--white);font-weight:700;">Jueves</td><td style="padding:10px 12px;color:var(--gray2);">Pick multideporte</td><td style="padding:10px 12px;color:var(--gray2);">Tip educativo</td><td style="padding:10px 12px;color:var(--gray2);">Resultados</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(212,168,67,.03);"><td style="padding:10px 12px;color:var(--gold);font-weight:700;">Viernes ⭐</td><td style="padding:10px 12px;color:var(--gray2);">Preview finde + Top 3 picks</td><td style="padding:10px 12px;color:var(--gray2);">Promo Premium del finde</td><td style="padding:10px 12px;color:var(--gray2);">Resultados + Sorteo</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(34,197,94,.03);"><td style="padding:10px 12px;color:var(--green);font-weight:800;">Sábado 🔥</td><td style="padding:10px 12px;color:var(--gray2);">Pick especial fútbol/NBA</td><td style="padding:10px 12px;color:var(--gray2);">Picks en vivo (live betting)</td><td style="padding:10px 12px;color:var(--gray2);">Resultados del día</td></tr>
+          <tr><td style="padding:10px 12px;color:var(--green);font-weight:800;">Domingo 🔥</td><td style="padding:10px 12px;color:var(--gray2);">Pick MLB/NFL</td><td style="padding:10px 12px;color:var(--gray2);">Resultados reales semana</td><td style="padding:10px 12px;color:var(--gray2);">Resumen semanal transparente</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tip gold">
+    <span class="tip-icon">⚡</span>
+    <div>
+      <div class="tip-t">El secreto de la consistencia</div>
+      <div class="tip-d">No necesitas publicar posts perfectos. Necesitas publicar <strong>TODOS LOS DÍAS</strong>. Un canal activo diariamente con picks mediocres supera a uno perfecto que publica 3 veces por semana. La gente se suscribe a canales activos.</div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(12)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(14)">Siguiente: Subir imágenes y videos →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 14: IMÁGENES Y VIDEOS ══ -->
+<div class="chapter" id="ch-14">
+  <div class="ch-num">15</div>
+  <span class="ch-tag">Parte 5 — Contenido multimedia</span>
+  <h1 class="ch-title">SUBIR IMÁGENES <span>Y VIDEOS</span></h1>
+  <p class="ch-desc">Las imágenes y videos hacen que tu canal se vea profesional. Un canal con solo texto parece aburrido. Aquí aprenderás exactamente cómo subir cada tipo de archivo.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 10 minutos</span>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-tg">1</div>
+      <div class="micro-content">
+        <div class="micro-title">📸 Subir una IMAGEN con texto (flyer de pick)</div>
+        <div class="micro-desc">
+          En tu canal → toca el ícono de <strong>clip 📎</strong> o <strong>"+"</strong> → <strong>"Foto o Video"</strong><br>
+          Selecciona la imagen del flyer → en la barra de "Agregar un comentario" escribe el texto del pick → enviar ►<br><br>
+          <strong>Truco PC:</strong> Arrastra la imagen directamente al chat → escribe el texto en la caja de "Caption" → Enter.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">2</div>
+      <div class="micro-content">
+        <div class="micro-title">🎬 Subir un VIDEO promocional</div>
+        <div class="micro-desc">
+          Igual que la imagen: clip 📎 → <strong>"Foto o Video"</strong> → selecciona el video MP4<br>
+          Telegram comprime los videos automáticamente para que carguen rápido.<br><br>
+          <strong>Tamaño máximo:</strong> 2 GB por archivo (más que suficiente para videos de 5-10 segundos).<br>
+          <strong>Tip:</strong> Los videos que se ven en pantalla completa se llaman "Video Note" — toca el ícono de ola de sonido 🎤 y desliza para activarlo.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">3</div>
+      <div class="micro-content">
+        <div class="micro-title">🖼️ Subir MÚLTIPLES imágenes juntas (álbum)</div>
+        <div class="micro-desc">
+          Toca clip 📎 → selecciona varias fotos a la vez (toca y mantén la primera, luego toca las demás) → las fotos se agrupan en un álbum → escribe un texto común → enviar ►<br><br>
+          Úsalo para publicar las 6 imágenes de galería de un deporte de una vez.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-green">4</div>
+      <div class="micro-content">
+        <div class="micro-title">📌 Fijar imágenes o posts importantes</div>
+        <div class="micro-desc">
+          Mantén presionado cualquier mensaje → toca <strong>"Fijar"</strong> → <strong>"Fijar para todos"</strong>.<br>
+          Solo puedes tener <strong>1 mensaje fijado</strong> visible al mismo tiempo.<br>
+          Fija el post más importante del momento (bienvenida, sorteo activo, o promo Premium).
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">5</div>
+      <div class="micro-content">
+        <div class="micro-title">✏️ Editar o borrar un mensaje publicado</div>
+        <div class="micro-desc">
+          Si te equivocaste en algo → mantén presionado el mensaje → toca <strong>"Editar"</strong> → corrige → toca el check ✓<br>
+          Para borrar: mantén presionado → <strong>"Eliminar"</strong> → <strong>"Eliminar para todos"</strong><br><br>
+          <strong>Tiempo límite para editar:</strong> 48 horas. Después ya no puedes editar.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(13)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(15)">Siguiente: Primeros miembros →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 15: PRIMEROS MIEMBROS ══ -->
+<div class="chapter" id="ch-15">
+  <div class="ch-num">16</div>
+  <span class="ch-tag">Parte 6 — Crecimiento</span>
+  <h1 class="ch-title">LOS PRIMEROS <span>50 MIEMBROS</span></h1>
+  <p class="ch-desc">Los primeros 50 suscriptores son los más difíciles. Pero no tienes que buscarlos en internet — los tienes más cerca de lo que crees. Aquí está el plan exacto para hoy.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 30 minutos hoy</span>
+
+  <div class="tip gold">
+    <span class="tip-icon">🎯</span>
+    <div>
+      <div class="tip-t">La regla de los primeros 50</div>
+      <div class="tip-d">No intentes crecer en internet antes de tener los primeros 50. Primero llena el canal con personas reales de tu círculo. Un canal con 50 personas activas se ve MÁS LEGÍTIMO que uno con 5 desconocidos. Los números importan para la credibilidad inicial.</div>
+    </div>
+  </div>
+
+  <div class="micro-steps">
+    <div class="micro">
+      <div class="micro-num mn-green">1</div>
+      <div class="micro-content">
+        <div class="micro-title">📱 Invita directamente desde Telegram</div>
+        <div class="micro-desc">
+          En tu canal → toca el nombre → <strong>"Agregar miembros"</strong> → aparece tu lista de contactos de Telegram → selecciona las personas que creas que les puede interesar → toca <strong>"Invitar"</strong>.<br><br>
+          Puedes agregar hasta <strong>200 personas directamente</strong> sin que acepten. Después de 200, solo por link.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">2</div>
+      <div class="micro-content">
+        <div class="micro-title">📱 Envía el link por WhatsApp a tus contactos</div>
+        <div class="micro-desc">
+          Copia tu link: <code>t.me/ApuestasSegurasVIP</code><br>
+          Abre WhatsApp → envía este mensaje a tus amigos que apuestan o siguen el deporte:
+        </div>
+        <div class="copy-box-label" style="margin-top:8px;"><span style="color:var(--green);">Mensaje para WhatsApp — Copiar y enviar</span><button class="cbtn" onclick="cp(this,'msg-whatsapp')">📋 Copiar</button></div>
+        <div class="copy-box" id="msg-whatsapp">Hola! Acabo de abrir un canal de Telegram de picks deportivos GRATUITOS. Análisis real, sin inventos.
+
+⚽ Fútbol · 🏀 NBA · ⚾ Baseball · 🎾 Tenis · 🏓 Mesa
+
+Si te gustan las apuestas o el deporte, únete aquí (es gratis):
+👇 t.me/ApuestasSegurasVIP
+
+¡Sin compromiso! Puedes salir cuando quieras 🙌</div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-gold">3</div>
+      <div class="micro-content">
+        <div class="micro-title">📲 Publica en tu Estado de WhatsApp</div>
+        <div class="micro-desc">
+          Toma una captura de pantalla de tu canal → súbela a tu Estado de WhatsApp → escribe encima: <strong>"¡Abrí canal de picks deportivos GRATIS! Link en el chat 👇"</strong><br><br>
+          Haz esto 2 veces por semana durante el primer mes. Tu propio estado de WhatsApp es la publicidad más efectiva y barata.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-pink">4</div>
+      <div class="micro-content">
+        <div class="micro-title">📘 Comparte en grupos de Facebook de apuestas</div>
+        <div class="micro-desc">
+          Busca en Facebook: <code>apuestas deportivas Colombia</code>, <code>picks fútbol gratis</code>, <code>pronósticos deportivos</code><br>
+          Únete a grupos con más de 1,000 miembros → publica el link del canal con una descripción atractiva.<br><br>
+          <strong>Importante:</strong> Lee las reglas del grupo antes de publicar. Si lo prohíben, no lo hagas.
+        </div>
+      </div>
+    </div>
+    <div class="micro">
+      <div class="micro-num mn-tg">5</div>
+      <div class="micro-content">
+        <div class="micro-title">🎁 Haz un sorteo para explotar el crecimiento</div>
+        <div class="micro-desc">
+          Cuando tengas 30+ suscriptores, haz tu primer sorteo:<br>
+          <strong>Premio:</strong> 1 mes Premium GRATIS ($15 de valor)<br>
+          <strong>Condición:</strong> compartir el canal por WhatsApp/Instagram y escribir "LISTO" en tu DM<br>
+          <strong>Fecha del sorteo:</strong> anuncia 7 días de anticipación<br><br>
+          Un buen sorteo puede traer 50–100 nuevos suscriptores en una semana.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(14)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(16)">Siguiente: Conectar redes sociales →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 16: REDES SOCIALES ══ -->
+<div class="chapter" id="ch-16">
+  <div class="ch-num">17</div>
+  <span class="ch-tag">Parte 6 — Crecimiento</span>
+  <h1 class="ch-title">REDES <span>SOCIALES</span></h1>
+  <p class="ch-desc">Telegram es tu casa. Las redes sociales son el camino que lleva la gente a tu casa. Aquí te explico qué publicar en cada red para traer suscriptores al canal.</p>
+  <span class="ch-time">⏱️ Tiempo estimado: 30 minutos configurar</span>
+
+  <div class="g2">
+    <div class="step-card">
+      <div class="step-head">
+        <div class="step-circle">📘</div>
+        <div class="step-info">
+          <div class="step-title">Facebook — Tu página y grupo</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-body-inner">
+          <div class="micro-steps">
+            <div class="micro">
+              <div class="micro-num mn-blue">1</div>
+              <div class="micro-content">
+                <div class="micro-title">Crea la página de Facebook</div>
+                <div class="micro-desc">Ve a <a href="https://facebook.com/pages/create" target="_blank">facebook.com/pages/create</a> → Nombre: <strong>Apuestas Seguras Sports</strong> → Categoría: <strong>Deportes y recreación</strong> → Crea la página.</div>
+              </div>
+            </div>
+            <div class="micro">
+              <div class="micro-num mn-blue">2</div>
+              <div class="micro-content">
+                <div class="micro-title">¿Qué publicar en Facebook?</div>
+                <div class="micro-desc">
+                  <strong>3 veces por día:</strong><br>
+                  🌅 Mañana (9am): El pick del día + link al Telegram<br>
+                  🌞 Tarde (3pm): Post educativo o debate<br>
+                  🌙 Noche (9pm): Resultado del día (honesto)<br><br>
+                  <strong>SIEMPRE</strong> incluye: <code>📲 PICKS GRATIS: t.me/ApuestasSegurasVIP</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head">
+        <div class="step-circle">📸</div>
+        <div class="step-info">
+          <div class="step-title">Instagram — Imágenes y Reels</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="step-body-inner">
+          <div class="micro-steps">
+            <div class="micro">
+              <div class="micro-num mn-pink">1</div>
+              <div class="micro-content">
+                <div class="micro-title">Crea la cuenta de Instagram</div>
+                <div class="micro-desc">Usuario: <code>@apuestassegurassports</code><br>Bio: <strong>⚽🏀⚾🎾🏓 Picks GRATIS | 📲 Canal Telegram en el link</strong><br>Link en bio: <code>t.me/ApuestasSegurasVIP</code></div>
+              </div>
+            </div>
+            <div class="micro">
+              <div class="micro-num mn-pink">2</div>
+              <div class="micro-content">
+                <div class="micro-title">¿Qué publicar en Instagram?</div>
+                <div class="micro-desc">
+                  <strong>Posts (feed):</strong> Los flyers de picks con texto encima — 1 diario<br>
+                  <strong>Stories:</strong> Pick del día + "Link en bio para el canal gratis"<br>
+                  <strong>Reels:</strong> 1 video de 30-60 segundos por semana (usa los videos que generaste con Pika Labs)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip green">
+    <span class="tip-icon">🔁</span>
+    <div>
+      <div class="tip-t">El truco del "reposteo cruzado"</div>
+      <div class="tip-d">Todo lo que publicas en Telegram, también lo publicas en Facebook e Instagram (adaptado). No tienes que crear contenido diferente para cada red. <strong>Crea una vez → publica en todas partes.</strong> Así ahorras tiempo y mantienes todo activo.</div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(15)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(17)">Siguiente: Rutina diaria →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 17: RUTINA DIARIA ══ -->
+<div class="chapter" id="ch-17">
+  <div class="ch-num">18</div>
+  <span class="ch-tag">Parte 6 — Operación</span>
+  <h1 class="ch-title">RUTINA <span>DIARIA</span></h1>
+  <p class="ch-desc">Este es el día a día real del canal. Cuánto tiempo dedicar, en qué orden hacer las cosas, y cómo mantenerlo todo sin que se convierta en un trabajo de tiempo completo.</p>
+  <span class="ch-time">⏱️ Solo 45–60 minutos al día</span>
+
+  <div class="screen-mock">
+    <div class="screen-mock-title">⏰ TU DÍA TÍPICO COMO TIPSTER</div>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:4px;">
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:rgba(34,197,94,.05);border-radius:8px;border:1px solid rgba(34,197,94,.1);">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--green);min-width:65px;line-height:1;">8:00 AM</div>
+        <div><div style="font-size:13px;font-weight:800;margin-bottom:3px;color:var(--white);">🌅 Análisis de los partidos del día (20 min)</div><div style="font-size:12px;color:var(--gray2);">Ve a SofaScore.com → revisa partidos del día → analiza el partido que más conoces → escribe el pick con el formato correcto.</div></div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:rgba(212,168,67,.05);border-radius:8px;border:1px solid rgba(212,168,67,.1);">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);min-width:65px;line-height:1;">9:00 AM</div>
+        <div><div style="font-size:13px;font-weight:800;margin-bottom:3px;color:var(--white);">📝 Publicar el pick en Telegram + Redes (10 min)</div><div style="font-size:12px;color:var(--gray2);">Abre Canva → usa la plantilla del deporte → cambia datos → descarga → sube a Telegram con el texto → copia y pega a Facebook/Instagram.</div></div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:rgba(38,165,228,.05);border-radius:8px;border:1px solid rgba(38,165,228,.1);">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--tg);min-width:65px;line-height:1;">3:00 PM</div>
+        <div><div style="font-size:13px;font-weight:800;margin-bottom:3px;color:var(--white);">📊 Post secundario — Educativo o Preview (5 min)</div><div style="font-size:12px;color:var(--gray2);">Un tip de bankroll, un análisis corto, o el preview de un partido importante de la tarde/noche. Copia de los formatos del kit de contenido.</div></div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:rgba(239,68,68,.05);border-radius:8px;border:1px solid rgba(239,68,68,.1);">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--red);min-width:65px;line-height:1;">Noche</div>
+        <div><div style="font-size:13px;font-weight:800;margin-bottom:3px;color:var(--white);">🌙 Publicar resultados del día (10 min)</div><div style="font-size:12px;color:var(--gray2);">Cuando terminen los partidos → publica el resultado HONESTO (ganado o perdido) → actualiza tu hoja de Google Sheets → responde mensajes de suscriptores.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip gold">
+    <span class="tip-icon">⚡</span>
+    <div>
+      <div class="tip-t">Total de tiempo diario: 45–60 minutos</div>
+      <div class="tip-d">Análisis (20 min) + Publicar (10 min) + Post secundario (5 min) + Resultados (10 min) + Responder mensajes (10 min) = <strong>~55 minutos al día.</strong> Con el tiempo se vuelve más rápido porque dominas los formatos y las herramientas.</div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(16)">← Anterior</button>
+    <button class="btn-next" onclick="goTo(18)">Siguiente: Checklist final →</button>
+  </div>
+</div>
+
+
+<!-- ══ CAP 18: CHECKLIST FINAL ══ -->
+<div class="chapter" id="ch-18">
+  <div class="ch-num">19</div>
+  <span class="ch-tag">¡Has llegado al final!</span>
+  <h1 class="ch-title">CHECKLIST <span>FINAL</span> ✅</h1>
+  <p class="ch-desc">Marca cada item que ya hayas completado. Cuando todos estén verdes, tienes un canal profesional de Telegram listo para operar. ¡Lo lograste!</p>
+
+  <div style="font-size:14px;font-weight:800;margin-bottom:14px;color:var(--green);">🏗️ INFRAESTRUCTURA</div>
+  <div class="checklist" id="final-cl">
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Telegram instalado en celular Y computadora</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Cuenta personal creada con verificación en dos pasos activada</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Canal FREE público creado con nombre y username correcto</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Foto de perfil del canal subida (diseñada en Canva)</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Descripción completa del canal FREE configurada</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Post de bienvenida publicado Y FIJADO en el canal</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Canal Premium privado creado con nombre y descripción</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Link de invitación del Premium guardado en lugar seguro</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Grupo de debate VIP creado y vinculado al canal Premium</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Bot de bienvenida configurado (@MissRose_bot)</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Al menos 2 métodos de pago activos (Nequi/Binance/PayPal)</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Post de métodos de pago publicado en el canal FREE</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Hoja de Google Sheets para registrar picks creada</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Página de Facebook creada con el mismo nombre y foto</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Instagram creado con link de Telegram en la bio</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Primer pick real publicado con imagen y texto correcto</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Link del canal enviado por WhatsApp a al menos 20 personas</div></div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box"></div><div class="cl-text">✅ Canal FREE con al menos 10 suscriptores reales</div></div>
+  </div>
+
+  <div class="tip green" style="margin-top:28px;">
+    <span class="tip-icon">🏆</span>
+    <div>
+      <div class="tip-t">¡FELICITACIONES! Tu canal está listo</div>
+      <div class="tip-d">Si completaste todo este checklist, tienes un canal de Telegram <strong>más profesional que el 90% de los canales de apuestas en español.</strong> Ahora solo queda una cosa: <strong>publicar todos los días, ser honesto con los resultados y nunca rendirte.</strong> El crecimiento es lento al inicio y exponencial después. ¡Mucho éxito! 🚀</div>
+    </div>
+  </div>
+
+  <div class="tip gold" style="margin-top:16px;">
+    <span class="tip-icon">📞</span>
+    <div>
+      <div class="tip-t">Si te quedas atascado en algún paso</div>
+      <div class="tip-d">
+        <strong>SofaScore:</strong> <a href="https://sofascore.com" target="_blank">sofascore.com</a> — para analizar partidos<br>
+        <strong>Canva:</strong> <a href="https://canva.com" target="_blank">canva.com</a> — para diseñar flyers<br>
+        <strong>Leonardo AI:</strong> <a href="https://leonardo.ai" target="_blank">leonardo.ai</a> — para generar imágenes<br>
+        <strong>Pika Labs:</strong> <a href="https://pika.art" target="_blank">pika.art</a> — para generar videos<br>
+        <strong>Google Sheets:</strong> <a href="https://sheets.google.com" target="_blank">sheets.google.com</a> — para registrar picks<br>
+        <strong>Ayuda oficial Telegram:</strong> <a href="https://telegram.org/faq" target="_blank">telegram.org/faq</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn-prev" onclick="goTo(17)">← Anterior</button>
+    <button class="btn-next" style="background:linear-gradient(135deg,var(--green),var(--green-dk));" onclick="alert('¡Felicitaciones! Has completado toda la guía. Tu canal está listo. ¡A publicar picks! 🏆')">🏆 ¡Canal completado! Celebrar →</button>
+  </div>
+</div>
+
+
+</main>
+</div>
+
+<script>
+let current = 0;
+const total = 19;
+const done = new Set();
+
+function goTo(n) {
+  document.getElementById('ch-' + current)?.classList.remove('active');
+  document.getElementById('sl-' + current)?.classList.remove('active');
+  
+  current = n;
+  document.getElementById('ch-' + n)?.classList.add('active');
+  
+  // sidebar links
+  document.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('sl-' + n)?.classList.add('active');
+  
+  // mark done
+  done.add(n);
+  done.forEach(i => {
+    const sl = document.getElementById('sl-' + i);
+    const sn = document.getElementById('sn-' + i);
+    if (sl && i !== current) {
+      sl.classList.add('done');
+      if (sn) { sn.textContent = '✓'; sn.style.background = 'var(--green)'; sn.style.color = '#060B18'; }
+    }
+  });
+  
+  // progress
+  const pct = Math.round((done.size / total) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  
+  window.scrollTo(0, 0);
+}
+
+function toggleCl(item) {
+  item.classList.toggle('checked');
+  const box = item.querySelector('.cl-box');
+  box.textContent = item.classList.contains('checked') ? '✓' : '';
+}
+
+function cp(btn, id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const t = el.innerText || el.textContent;
+  navigator.clipboard.writeText(t).then(() => {
+    const o = btn.innerHTML;
+    btn.innerHTML = '✅ Copiado!'; btn.classList.add('ok');
+    setTimeout(() => { btn.innerHTML = o; btn.classList.remove('ok'); }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    const o = btn.innerHTML;
+    btn.innerHTML = '✅ Copiado!'; btn.classList.add('ok');
+    setTimeout(() => { btn.innerHTML = o; btn.classList.remove('ok'); }, 2000);
+  });
+}
+
+function cpText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const o = btn.innerHTML;
+    btn.innerHTML = '✅ Copiado!'; btn.classList.add('ok');
+    setTimeout(() => { btn.innerHTML = o; btn.classList.remove('ok'); }, 2000);
+  });
+}
+
+// init
+goTo(0);
+</script>
+</body>
+</html>
